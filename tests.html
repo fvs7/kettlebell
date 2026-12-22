@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Testes</title>
+<style>body{font:14px monospace;background:#111;color:#ddd;padding:12px}.f{color:#f66}.o{color:#6c6}</style></head>
+<body><h1>Testes</h1><pre id="out"></pre>
+<script type="module">
+import { rodar } from './tests/cases.js';
+const out = document.getElementById('out');
+rodar((l) => { const s = document.createElement('div'); s.className = l.startsWith('FALHA') ? 'f' : 'o'; s.textContent = l; out.appendChild(s); });
+</script></body></html>

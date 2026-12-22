@@ -1,0 +1,102 @@
+// Fichas dos exercícios. "niveis" vão do mais fácil ao mais difícil; o app começa no nível 0.
+export const EXERCICIOS = {
+  agachamento: {
+    nome: 'Agachamento goblet até o banco',
+    tipo: 'reps', unilateral: false, alvo: [8, 10], carga: 16, anim: 'agachamento',
+    niveis: ['Goblet até banco ou cadeira firme', 'Goblet até banco mais baixo', 'Goblet livre, sem banco'],
+    passos: [
+      'Banco ou cadeira firme atrás de você, encostado na parede para não escorregar.',
+      'Pés na largura dos ombros, pontas levemente para fora.',
+      'Segure o kettlebell pelas laterais da alça, junto ao peito, cotovelos apontando para baixo.',
+      'Leve o quadril para trás e para baixo até encostar no banco, sem se jogar. Joelhos seguem a direção dos pés.',
+      'Encoste 1 s sem relaxar tudo, empurre o chão com o pé inteiro e suba até ficar ereto.',
+    ],
+    erros: ['Joelhos caindo para dentro', 'Calcanhar saindo do chão', 'Cair sentado no banco', 'Arredondar a lombar embaixo', 'Kettlebell longe do peito'],
+    respiracao: 'Puxe o ar antes de descer e mantenha o abdômen firme; solte o ar ao passar a parte mais difícil da subida.',
+    maisFacil: 'Banco mais alto (almofada firme em cima) ou sem peso, segurando em algo à frente.',
+    maisDificil: 'Banco mais baixo, descida em 3 s, pausa de 2 s logo acima do banco.',
+  },
+  remada: {
+    nome: 'Remada unilateral apoiada',
+    tipo: 'reps', unilateral: true, alvo: [8, 10], carga: 16, anim: 'remada',
+    niveis: ['Remada apoiada no banco', 'Remada apoiada com pausa de 1 s em cima', 'Remada apoiada com descida em 3 s'],
+    passos: [
+      'Apoie a mão livre (e, se quiser, o joelho do mesmo lado) num banco ou cadeira firme.',
+      'Pé do outro lado no chão, afastado para dar base. Coluna reta do quadril à cabeça.',
+      'Kettlebell pendurado embaixo do ombro, braço estendido.',
+      'Puxe levando o cotovelo em direção ao quadril, perto do corpo.',
+      'Desça devagar até estender o braço, sem girar o tronco. Faça todas de um lado e troque.',
+    ],
+    erros: ['Girar o tronco para puxar', 'Encolher o ombro em direção à orelha', 'Arredondar as costas', 'Puxar só com o braço, sem levar o cotovelo para trás'],
+    respiracao: 'Solte o ar puxando, puxe o ar descendo.',
+    maisFacil: 'Amplitude menor ou mais apoio (joelho e mão no banco).',
+    maisDificil: 'Pausa de 1 s em cima e descida em 3 s.',
+  },
+  prancha: {
+    nome: 'Prancha inclinada',
+    tipo: 'tempo', unilateral: false, alvo: [20, 30], carga: 0, anim: 'prancha',
+    niveis: ['Prancha com antebraços na bancada', 'Prancha com antebraços num banco ou sofá baixo', 'Prancha no chão'],
+    passos: [
+      'Antebraços na bancada (ou encosto firme do sofá), cotovelos embaixo dos ombros.',
+      'Leve os pés para trás até o corpo formar uma linha reta da cabeça aos calcanhares.',
+      'Contraia abdômen e glúteos, como se fosse levar um soco na barriga.',
+      'Segure o tempo sem deixar o quadril cair nem subir.',
+    ],
+    erros: ['Quadril caindo (afunda a lombar)', 'Quadril alto demais', 'Prender a respiração', 'Ombros encolhidos'],
+    respiracao: 'Respiração curta e contínua, sem prender.',
+    maisFacil: 'Superfície mais alta ou menos tempo.',
+    maisDificil: 'Superfície mais baixa, depois o chão.',
+  },
+  terra: {
+    nome: 'Levantamento terra com kettlebell elevado',
+    tipo: 'reps', unilateral: false, alvo: [8, 10], carga: 16, anim: 'terra',
+    niveis: ['Terra com kettlebell num degrau ou caixa firme', 'Terra com kettlebell no chão', 'Terra do chão com descida em 3 s'],
+    passos: [
+      'Kettlebell sobre um degrau ou caixa firme, entre os pés, alinhado com o meio do pé. Pés na largura do quadril.',
+      'Empurre o quadril para trás com os joelhos levemente dobrados até alcançar a alça. Costas retas, peito aberto.',
+      'Segure firme e trave os ombros (cotovelos junto ao corpo), tensionando as costas.',
+      'Suba empurrando o chão e levando o quadril à frente até ficar ereto. Aperte os glúteos sem inclinar para trás.',
+      'Volte pelo mesmo caminho: o quadril vai para trás primeiro.',
+    ],
+    erros: ['Agachar em vez de levar o quadril para trás', 'Arredondar a lombar', 'Puxar com os braços', 'Jogar o tronco para trás no topo', 'Kettlebell longe dos pés'],
+    respiracao: 'Puxe o ar e firme o abdômen antes de subir; solte o ar no topo.',
+    maisFacil: 'Degrau mais alto.',
+    maisDificil: 'Kettlebell no chão, depois descida em 3 s.',
+  },
+  flexao: {
+    nome: 'Flexão inclinada',
+    tipo: 'reps', unilateral: false, alvo: [6, 10], carga: 0, anim: 'flexao',
+    niveis: ['Flexão na parede', 'Flexão na bancada da cozinha', 'Flexão num banco firme'],
+    passos: [
+      'De frente para a parede, mãos na altura e na largura dos ombros, braços estendidos.',
+      'Afaste os pés até ficar inclinado, corpo reto.',
+      'Dobre os cotovelos (mais ou menos 45° do corpo) e leve o peito em direção à parede.',
+      'Empurre até estender os braços sem perder a linha do corpo.',
+    ],
+    erros: ['Quadril para trás ou barriga caindo', 'Cotovelos muito abertos', 'Só a cabeça indo à frente', 'Amplitude curta demais'],
+    respiracao: 'Puxe o ar descendo, solte empurrando.',
+    maisFacil: 'Pés mais perto da parede.',
+    maisDificil: 'Bancada da cozinha, depois banco.',
+  },
+  caminhada: {
+    nome: 'Caminhada com peso numa mão',
+    tipo: 'tempo', unilateral: true, alvo: [20, 30], carga: 16, anim: 'caminhada',
+    niveis: ['20–30 s por lado', '40 s por lado', '2 voltas de 40 s por lado'],
+    passos: [
+      'Pegue o kettlebell ao lado do corpo com uma mão, ombros nivelados.',
+      'Fique alto: peito aberto, abdômen firme, olhar à frente.',
+      'Caminhe com passos curtos e normais por um caminho livre e plano, sem tapete.',
+      'Ao bipar, troque de mão e repita.',
+    ],
+    erros: ['Inclinar o tronco para algum lado', 'Ombro do lado do peso caído', 'Prender a respiração', 'Tapete ou objetos no caminho'],
+    respiracao: 'Normal, sem prender.',
+    maisFacil: 'Menos tempo, ou parado no lugar segurando o peso.',
+    maisDificil: 'Mais tempo por lado.',
+  },
+};
+
+// Swing: bloqueado até cumprir os critérios (ver rules.statusSwing).
+export const SWING = {
+  nome: 'Swing com kettlebell',
+  descricao: 'Movimento explosivo de quadril. Fica bloqueado até o terra do chão estar sólido e sem dor.',
+};
