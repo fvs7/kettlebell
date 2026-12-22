@@ -11,7 +11,7 @@ const DEFAULT = {
   uarm: 0, farm: 0, hand: null, bend: 1,
   leg2: false, thigh2: 0, shin2: 0,
   arm2: false, uarm2: 0, farm2: 0, hand2: null, bend2: 1,
-  kb: null, stick: false, arms: true,
+  kb: null, stick: false, arms: true, maos: null,
 };
 
 const rad = (d) => (d * Math.PI) / 180;
@@ -154,4 +154,36 @@ export function play(svg, anim) {
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
+}
+
+// ---------- 3D ----------
+// Converte a pose 2D (plano sagital) em juntas 3D dos dois lados do corpo.
+// Unidade: metro aproximado (1 unidade 2D = 1 cm). x = frente, y = cima, z = lado (+ perto da câmera lateral).
+export const LARG = { quadril: 0.10, ombro: 0.18, maosCentro: 0.06 };
+
+export function solve3D(pose) {
+  const P = { ...DEFAULT, ...pose };
+  const s = solve(P);
+  const v = (p, z = 0) => [(p[0] - 100) / 100, (GROUND - p[1]) / 100, z];
+  const qz = LARG.quadril, oz = LARG.ombro;
+  const legFar = s.knee2 ? { knee: s.knee2, ankle: s.ankle2 } : { knee: s.knee, ankle: s.ankle };
+  const armFar = s.arm2 ? s.arm2 : { elbow: s.elbow, hand: s.hand };
+  // mãos ao centro (goblet, terra): as duas mãos convergem para perto do meio
+  const centro = P.maos === 'centro';
+  const hz = centro ? LARG.maosCentro : oz;
+  const ez = centro ? oz * 0.85 : oz;
+  const spineMid = [0.25 * s.hip[0] + 0.5 * s.spineCtrl[0] + 0.25 * s.shoulder[0], 0.25 * s.hip[1] + 0.5 * s.spineCtrl[1] + 0.25 * s.shoulder[1]];
+  const J = {
+    pelve: v(s.hip), lombar: v(spineMid), peito: v(s.shoulder), cabeca: v(s.headC),
+    quadrilD: v(s.hip, qz), joelhoD: v(s.knee, qz), tornozeloD: v(s.ankle, qz),
+    quadrilE: v(s.hip, -qz), joelhoE: v(legFar.knee, -qz), tornozeloE: v(legFar.ankle, -qz),
+    ombroD: v(s.shoulder, oz), cotoveloD: v(s.elbow, ez), punhoD: v(s.hand, hz),
+    ombroE: v(s.shoulder, -oz), cotoveloE: v(armFar.elbow, -ez), punhoE: v(armFar.hand, -hz),
+  };
+  J.pescoco = [J.peito[0] + (J.cabeca[0] - J.peito[0]) * 0.35, J.peito[1] + (J.cabeca[1] - J.peito[1]) * 0.35, 0];
+  J.torsoAng = P.torso;
+  J.headAng = P.torso + P.headTilt;
+  J.braco = P.arms;
+  if (s.kb) J.kb = v(s.kb, P.kb === 'chest' || centro ? 0 : oz);
+  return J;
 }

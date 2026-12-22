@@ -3,6 +3,9 @@ export const EXERCICIOS = {
   agachamento: {
     nome: 'Agachamento goblet até o banco',
     tipo: 'reps', unilateral: false, alvo: [8, 10], carga: 16, anim: 'agachamento',
+    foco: ['joelhos', 'quadril', 'lombar'],
+    pontos: ['Joelhos na direção dos pés', 'Peso no pé inteiro', 'Coluna neutra ao tocar o banco'],
+    musculos: { prim: ['quadriceps', 'gluteos'], sec: ['isquiotibiais', 'abdome'] },
     niveis: ['Goblet até banco ou cadeira firme', 'Goblet até banco mais baixo', 'Goblet livre, sem banco'],
     passos: [
       'Banco ou cadeira firme atrás de você, encostado na parede para não escorregar.',
@@ -19,6 +22,9 @@ export const EXERCICIOS = {
   remada: {
     nome: 'Remada unilateral apoiada',
     tipo: 'reps', unilateral: true, alvo: [8, 10], carga: 16, anim: 'remada',
+    foco: ['cotovelos', 'ombros', 'lombar'],
+    pontos: ['Cotovelo vai em direção ao quadril', 'Tronco não gira', 'Ombro longe da orelha'],
+    musculos: { prim: ['dorsais'], sec: ['biceps', 'deltoides', 'antebracos'] },
     niveis: ['Remada apoiada no banco', 'Remada apoiada com pausa de 1 s em cima', 'Remada apoiada com descida em 3 s'],
     passos: [
       'Apoie a mão livre (e, se quiser, o joelho do mesmo lado) num banco ou cadeira firme.',
@@ -35,6 +41,9 @@ export const EXERCICIOS = {
   prancha: {
     nome: 'Prancha inclinada',
     tipo: 'tempo', unilateral: false, alvo: [20, 30], carga: 0, anim: 'prancha',
+    foco: ['quadril', 'lombar', 'ombros'],
+    pontos: ['Linha reta da cabeça ao calcanhar', 'Quadril nem cai nem sobe', 'Respire sem prender'],
+    musculos: { prim: ['abdome'], sec: ['deltoides', 'gluteos', 'quadriceps'] },
     niveis: ['Prancha com antebraços na bancada', 'Prancha com antebraços num banco ou sofá baixo', 'Prancha no chão'],
     passos: [
       'Antebraços na bancada (ou encosto firme do sofá), cotovelos embaixo dos ombros.',
@@ -50,6 +59,9 @@ export const EXERCICIOS = {
   terra: {
     nome: 'Levantamento terra com kettlebell elevado',
     tipo: 'reps', unilateral: false, alvo: [8, 10], carga: 16, anim: 'terra',
+    foco: ['quadril', 'lombar', 'joelhos'],
+    pontos: ['Quadril vai para trás primeiro', 'Coluna neutra do início ao fim', 'Suba empurrando o chão'],
+    musculos: { prim: ['gluteos', 'isquiotibiais', 'lombares'], sec: ['quadriceps', 'antebracos', 'trapezio'] },
     niveis: ['Terra com kettlebell num degrau ou caixa firme', 'Terra com kettlebell no chão', 'Terra do chão com descida em 3 s'],
     passos: [
       'Kettlebell sobre um degrau ou caixa firme, entre os pés, alinhado com o meio do pé. Pés na largura do quadril.',
@@ -66,6 +78,9 @@ export const EXERCICIOS = {
   flexao: {
     nome: 'Flexão inclinada',
     tipo: 'reps', unilateral: false, alvo: [6, 10], carga: 0, anim: 'flexao',
+    foco: ['cotovelos', 'ombros', 'quadril'],
+    pontos: ['Corpo em linha reta', 'Cotovelos perto de 45° do tronco', 'Peito vai até perto da parede'],
+    musculos: { prim: ['peitoral', 'triceps'], sec: ['deltoides', 'abdome'] },
     niveis: ['Flexão na parede', 'Flexão na bancada da cozinha', 'Flexão num banco firme'],
     passos: [
       'De frente para a parede, mãos na altura e na largura dos ombros, braços estendidos.',
@@ -81,6 +96,9 @@ export const EXERCICIOS = {
   caminhada: {
     nome: 'Caminhada com peso numa mão',
     tipo: 'tempo', unilateral: true, alvo: [20, 30], carga: 16, anim: 'caminhada',
+    foco: ['ombros', 'lombar', 'quadril'],
+    pontos: ['Ombros nivelados', 'Tronco sem inclinar para o lado', 'Passos curtos e firmes'],
+    musculos: { prim: ['abdome', 'antebracos'], sec: ['trapezio', 'gluteos'] },
     niveis: ['20–30 s por lado', '40 s por lado', '2 voltas de 40 s por lado'],
     passos: [
       'Pegue o kettlebell ao lado do corpo com uma mão, ombros nivelados.',
@@ -99,4 +117,10 @@ export const EXERCICIOS = {
 export const SWING = {
   nome: 'Swing com kettlebell',
   descricao: 'Movimento explosivo de quadril. Fica bloqueado até o terra do chão estar sólido e sem dor.',
+};
+
+export const NOMES_MUSCULOS = {
+  quadriceps: 'quadríceps', isquiotibiais: 'posteriores da coxa', panturrilhas: 'panturrilhas', abdome: 'abdômen e oblíquos',
+  lombares: 'eretores da coluna', biceps: 'bíceps', triceps: 'tríceps', antebracos: 'antebraços e pegada', trapezio: 'trapézio',
+  peitoral: 'peitoral', dorsais: 'dorsais', gluteos: 'glúteos', deltoides: 'ombros (deltoides)',
 };

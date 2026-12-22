@@ -106,3 +106,20 @@ svg.anim .head { fill: var(--bg); stroke: var(--txt); stroke-width: 5; }
 svg.anim .stick { stroke: #c9a46a; stroke-width: 3.5; stroke-linecap: round; }
 svg.anim .kb-body { fill: var(--pri); }
 svg.anim .kb-handle { fill: none; stroke: var(--pri); stroke-width: 3.5; }
+
+/* boneco 3D */
+.v3d { margin: 6px 0; }
+.v3d-palco { background: linear-gradient(#f8f9fb, #e6e9ee); border-radius: 12px; overflow: hidden; min-height: 120px; }
+.v3d-palco svg.anim { background: none; }
+.v3d-palco svg.anim .limb { stroke: #3b4250; }
+.v3d-palco svg.anim .head { fill: #f8f9fb; stroke: #3b4250; }
+.v3d-palco svg.anim .ground { stroke: #b8bec8; }
+.v3d-palco svg.anim .prop { fill: #cfd4db; stroke: #aab1bc; }
+.v3d-canvas { display: block; width: 100%; touch-action: none; }
+.v3d-ctrl { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 8px; }
+.v3d-ctrl button { font: inherit; font-size: .85rem; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--borda); background: var(--card2); color: var(--txt); min-height: 36px; }
+.v3d-ctrl button.on { background: var(--pri); color: var(--pri-txt); border-color: var(--pri); }
+.legenda { font-size: .82rem; color: var(--txt2); margin: 8px 0 4px; text-align: left; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin: 0 4px 0 6px; vertical-align: middle; }
+.dot.prim { background: #d6402a; } .dot.sec { background: #f2a48f; } .dot.foco { background: #2a9d8f; }
+.pontos { text-align: left; margin: 6px 0 0; padding-left: 1.2em; font-weight: 600; }

@@ -3,7 +3,7 @@ import * as db from './db.js';
 import * as R from './rules.js';
 import * as dev from './device.js';
 import { CONFIG } from './config.js';
-import { EXERCICIOS, SWING } from './data/exercises.js';
+import { EXERCICIOS, SWING, NOMES_MUSCULOS } from './data/exercises.js';
 import { TREINOS, AQUECIMENTO, VOLTA_CALMA } from './data/plan.js';
 import { ANIMS } from './data/anims.js';
 import { staticSvg, play } from './anim.js';
@@ -22,6 +22,53 @@ const AVISO_SEGURANCA = 'Pare e procure atendimento se sentir dor no peito, tont
 function animSvg(key, size = 200) {
   return staticSvg(ANIMS[key], size).replace('<svg', `<svg data-anim="${key}"`);
 }
+// Bloco do boneco 3D (com o SVG 2D por baixo, caso o 3D não carregue)
+function vista3d(id, size = 220) {
+  const ex = EXERCICIOS[id];
+  const nomes = (l) => l.map((m) => NOMES_MUSCULOS[m]).join(', ');
+  return `<div class="v3d" data-ex="${id}">
+    <div class="v3d-palco">${animSvg(ex.anim, size)}</div>
+    <div class="v3d-ctrl" hidden>
+      <button type="button" data-v="tres" class="on">3/4</button><button type="button" data-v="lado">Lado</button>
+      <button type="button" data-v="frente">Frente</button><button type="button" data-v="pares">Início e fim</button>
+      <button type="button" data-v="lento">Lento</button></div>
+    <p class="legenda"><span class="dot prim"></span>${esc(nomes(ex.musculos.prim))}${ex.musculos.sec.length ? ` <span class="dot sec"></span>${esc(nomes(ex.musculos.sec))}` : ''} <span class="dot foco"></span>articulações em foco</p>
+    <ul class="pontos">${ex.pontos.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
+  </div>`;
+}
+
+let modulo3d = null;
+function temWebGL() {
+  try { const cv = document.createElement('canvas'); return !!(cv.getContext('webgl2') || cv.getContext('webgl')); } catch { return false; }
+}
+function ligar3d() {
+  const blocos = $app.querySelectorAll('.v3d');
+  if (!blocos.length || !temWebGL()) return;
+  modulo3d = modulo3d || import('./mannequin3d.js');
+  modulo3d.then((m) => {
+    blocos.forEach((b) => {
+      if (!b.isConnected) return;
+      const ex = EXERCICIOS[b.dataset.ex];
+      const palco = b.querySelector('.v3d-palco');
+      const v = m.iniciar3D(palco, ANIMS[ex.anim], { foco: ex.foco, musculos: ex.musculos });
+      if (!v) return;
+      palco.querySelector('svg')?.remove();
+      const ctrl = b.querySelector('.v3d-ctrl');
+      ctrl.hidden = false;
+      let lento = false, pares = false;
+      ctrl.addEventListener('click', (e) => {
+        const bt = e.target.closest('[data-v]');
+        if (!bt) return;
+        const k = bt.dataset.v;
+        if (k === 'lento') { lento = !lento; v.lento(lento); bt.classList.toggle('on', lento); return; }
+        if (k === 'pares') { pares = !pares; v.pares(pares); bt.classList.toggle('on', pares); if (pares) ctrl.querySelectorAll('[data-v=tres],[data-v=frente]').forEach((x) => x.classList.remove('on')); return; }
+        v.vista(k);
+        ctrl.querySelectorAll('[data-v=tres],[data-v=lado],[data-v=frente]').forEach((x) => x.classList.toggle('on', x === bt));
+      });
+    });
+  }).catch(() => { /* fica o 2D */ });
+}
+
 function ligarAnimacoes() {
   $app.querySelectorAll('svg[data-anim]').forEach((svg) => play(svg, ANIMS[svg.dataset.anim]));
 }
@@ -173,7 +220,7 @@ const TELAS = {
         <p class="rot">Série ${passo.serie} de ${passo.total}</p>
         <h2>${esc(ex.nome)}</h2>
         <p class="nivel">${esc(ex.niveis[nivel])}</p>
-        ${animSvg(ex.anim, 220)}
+        ${vista3d(passo.exId)}
         <p class="alvo">${R.textoAlvo(ex)}</p>
         <p class="nota">Pare com 2 a 3 repetições de sobra.</p>
         <div class="linha"><a class="btn" href="#/ficha/${passo.exId}">Ficha</a>
@@ -243,8 +290,8 @@ const TELAS = {
     const nivel = est.nivel ?? 0;
     return `
       <header class="topo"><button class="voltar" data-act="voltar" aria-label="Voltar">‹</button><h1>${esc(ex.nome)}</h1></header>
-      <section class="card centro">${animSvg(ex.anim, 240)}
-        <p class="nota">Animação simplificada: mostra a trajetória. O texto abaixo é a referência.</p></section>
+      <section class="card centro">${vista3d(id, 240)}
+        <p class="nota">Arraste o boneco para girar. Ele mostra a trajetória e os músculos principais; o passo a passo abaixo é a referência.</p></section>
       <section class="card form">
         <label>Versão em uso<select data-nivel="${id}">${ex.niveis.map((n, i) => `<option value="${i}" ${i === nivel ? 'selected' : ''}>${i + 1}. ${esc(n)}</option>`).join('')}</select></label>
         ${travado ? '<p class="aviso">Progressão travada: houve dor nas últimas sessões. Só suba de versão depois de 2 sessões sem dor.</p>' : ''}
@@ -643,6 +690,7 @@ async function renderAgora() {
   $app.innerHTML = html;
   window.scrollTo?.(0, 0);
   ligarAnimacoes();
+  ligar3d();
   ligar(rota);
 }
 

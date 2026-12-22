@@ -1,5 +1,5 @@
 // Poses das animações (ver js/anim.js para as convenções de ângulo).
-const goblet = { uarm: 15, farm: 168, kb: 'chest' };
+const goblet = { uarm: 15, farm: 168, kb: 'chest', maos: 'centro' };
 
 export const ANIMS = {
   agachamento: {
@@ -7,7 +7,7 @@ export const ANIMS = {
     props: [{ t: 'rect', x: 60, y: 146, w: 32, h: 34 }],
     frames: [
       { p: { ax: 112, ...goblet }, ms: 900, hold: 500 },
-      { p: { ax: 112, thigh: 86, shin: -22, torso: 34, uarm: 28, farm: 172, kb: 'chest' }, ms: 1800, hold: 500 },
+      { p: { ax: 112, thigh: 86, shin: -22, torso: 34, uarm: 28, farm: 172, kb: 'chest', maos: 'centro' }, ms: 1800, hold: 500 },
       { p: { ax: 112, ...goblet }, ms: 1100 },
     ],
   },
@@ -33,9 +33,9 @@ export const ANIMS = {
     label: 'Terra com kettlebell elevado',
     props: [{ t: 'rect', x: 118, y: 160, w: 36, h: 20 }],
     frames: [
-      { p: { ax: 104, kb: 'hand' }, ms: 1200, hold: 500 },
-      { p: { ax: 104, thigh: 34, shin: -12, torso: 62, uarm: 0, farm: 0, headTilt: -20, kb: 'hand' }, ms: 1600, hold: 300 },
-      { p: { ax: 104, kb: 'hand' }, ms: 1100 },
+      { p: { ax: 104, kb: 'hand', maos: 'centro' }, ms: 1200, hold: 500 },
+      { p: { ax: 104, thigh: 34, shin: -12, torso: 62, uarm: 0, farm: 0, headTilt: -20, kb: 'hand', maos: 'centro' }, ms: 1600, hold: 300 },
+      { p: { ax: 104, kb: 'hand', maos: 'centro' }, ms: 1100 },
     ],
   },
   flexao: {

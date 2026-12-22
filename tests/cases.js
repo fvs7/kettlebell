@@ -90,6 +90,26 @@ export const CASOS = {
       ok(Math.abs(s.hand[0] - 176) < 1.5, 'mão longe da parede: ' + s.hand);
     }
   },
+  async 'boneco 3D: monta todos os exercícios, músculos válidos e sem NaN'() {
+    const { construir, MUSCULOS } = await import('../js/mannequin3d.js');
+    const { NOMES_MUSCULOS } = await import('../js/data/exercises.js');
+    for (const [id, ex] of Object.entries(EXERCICIOS)) {
+      for (const m of [...ex.musculos.prim, ...ex.musculos.sec]) ok(MUSCULOS[m] && NOMES_MUSCULOS[m], `músculo desconhecido em ${id}: ${m}`);
+      ok(ex.pontos.length >= 2 && ex.foco.length >= 1, 'pontos-chave faltando em ' + id);
+      for (const pares of [false, true]) {
+        const c = construir(ANIMS[ex.anim], { foco: ex.foco, musculos: ex.musculos, pares });
+        for (let t = 0; t < 4000; t += 333) c.atualizar(t, t);
+        c.scene.traverse((o) => { if (o.isMesh) ok([o.position.x, o.position.y, o.position.z].every(Number.isFinite), 'NaN em ' + id); });
+      }
+    }
+  },
+  async 'boneco 3D: quadríceps na frente da coxa, posteriores atrás'() {
+    const { construir } = await import('../js/mannequin3d.js');
+    const c = construir(ANIMS.agachamento, { musculos: { prim: ['quadriceps', 'isquiotibiais'], sec: [] } });
+    const corpo = c.corpos[0];
+    const coxa = corpo.segs.find((x) => x.nome === 'coxaD').m.position.x;
+    for (const cm of corpo.camadas.filter((x) => x.seg === 'coxaD')) ok(Math.sign(cm.m.position.x - coxa) === cm.def.lado, 'lado errado');
+  },
 };
 
 export async function rodar(log = console.log) {
