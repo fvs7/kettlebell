@@ -25,7 +25,20 @@ App pessoal para treino com kettlebell em casa: treino guiado, fichas com anima�
 - Histórico de treinos e séries.
 - Backup: exportar e importar JSON (substituir ou mesclar sem duplicar), lembrete após 14 dias.
 
-Fase 2 (gravação e comparação de vídeo, painel, sugestão de progressão, lembretes via `.ics`) e Fase 3 (postura com MediaPipe, estimativa) vêm depois do uso real da Fase 1.
+## Fase 2 (versão 2.0)
+
+- **Boneco 3D** (Three.js, no aparelho): manequim articulado com juntas à mostra, músculos principais em vermelho e secundários em salmão, juntas em foco destacadas, vistas 3/4, lado e frente, "início e fim" lado a lado, câmera lenta e giro com o dedo. Sem WebGL, volta para o desenho 2D.
+- **Pontos-chave** de cada exercício embaixo do boneco.
+- **Filmar a série**: câmera traseira ou frontal, contagem de 5 ou 10 s, até 90 s, salvo no IndexedDB. Filmando durante o treino, o vídeo fica ligado à série registrada.
+- **Rever e comparar**: 1x, 0,5x, 0,25x, quadro a quadro; comparação lado a lado com um vídeo seu marcado como referência ou com o boneco.
+- **Compartilhar**: folha de compartilhamento do Android (WhatsApp, e-mail…) para alguém conferir a técnica. Nada sai do aparelho sem você escolher o destino. Sem suporte, o vídeo é baixado.
+- **Painel**: calendário do mês, treinos na semana, semanas seguidas na meta, séries por semana (8 semanas) e evolução por exercício com marcação de dor e troca de versão.
+- **Progressão sugerida**: sobe repetições até o topo da faixa; depois descida em 3 s; depois pausa de 2 s; depois a próxima versão do exercício. Não avança com esforço 9+ e trava com dor nas 2 últimas sessões. Você aplica com um toque.
+- **Lembretes**: gera um arquivo `.ics` semanal (dias e horário escolhidos, aviso 15 min antes) para importar no Google Agenda. Uma PWA sem servidor não consegue agendar notificações próprias com confiabilidade.
+
+Os vídeos **não** entram no backup JSON (são grandes): baixe ou compartilhe os que quiser guardar.
+
+Fase 3 (experimental, depois do uso da Fase 2): detecção de postura no aparelho (MediaPipe) para contar repetições e apontar possíveis desvios, sempre como estimativa.
 
 ## Instalar no Android
 
@@ -60,7 +73,10 @@ js/app.js          telas, roteador (hash) e fluxo do treino
 js/db.js           IndexedDB, exportar/importar
 js/rules.js        regras puras: passos do treino, dor, progressão travada, swing, backup
 js/device.js       som (Web Audio), vibração, wake lock, cronômetro
-js/anim.js         boneco SVG com cinemática direta/inversa
+js/anim.js         poses: cinemática direta/inversa, boneco SVG 2D e juntas 3D
+js/mannequin3d.js  boneco 3D (Three.js) com músculos e juntas
+js/video.js        câmera, gravação, compartilhar e baixar
+vendor/            three.module.min.js r160 (licença MIT em THREE-LICENSE.txt)
 js/config.js       limites e padrões ajustáveis
 js/data/*.js       exercícios, plano A/B, aquecimento, poses das animações
 tests/             casos de teste
@@ -68,4 +84,4 @@ tests/             casos de teste
 
 ## Dados
 
-Banco IndexedDB `kettlebell`: `profile`, `exerciseState`, `sessions`, `sets`, `meta`. Limpar os dados do Chrome ou desinstalar o app apaga tudo: exporte backups. Ao publicar uma versão nova, troque `VERSAO` em `sw.js`.
+Banco IndexedDB `kettlebell`: `profile`, `exerciseState`, `sessions`, `sets`, `meta` e `videos`. Limpar os dados do Chrome ou desinstalar o app apaga tudo: exporte backups. Ao publicar uma versão nova, troque `VERSAO` em `sw.js`.

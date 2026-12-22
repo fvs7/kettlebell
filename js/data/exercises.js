@@ -99,7 +99,8 @@ export const EXERCICIOS = {
     foco: ['ombros', 'lombar', 'quadril'],
     pontos: ['Ombros nivelados', 'Tronco sem inclinar para o lado', 'Passos curtos e firmes'],
     musculos: { prim: ['abdome', 'antebracos'], sec: ['trapezio', 'gluteos'] },
-    niveis: ['20–30 s por lado', '40 s por lado', '2 voltas de 40 s por lado'],
+    niveis: ['Caminhada curta por lado', 'Caminhada longa por lado', 'Caminhada longa, passos mais lentos'],
+    alvos: [[20, 30], [30, 40], [40, 50]],
     passos: [
       'Pegue o kettlebell ao lado do corpo com uma mão, ombros nivelados.',
       'Fique alto: peito aberto, abdômen firme, olhar à frente.',

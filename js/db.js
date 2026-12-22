@@ -2,7 +2,7 @@
 import { STORES } from './rules.js';
 
 const NOME = 'kettlebell';
-const VERSAO = 1;
+const VERSAO = 2;
 let dbp = null;
 
 export function abrir(idb = globalThis.indexedDB) {
@@ -20,6 +20,10 @@ export function abrir(idb = globalThis.indexedDB) {
         s.createIndex('exerciseId', 'exerciseId');
       }
       if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta', { keyPath: 'key' });
+      if (!db.objectStoreNames.contains('videos')) {
+        const v = db.createObjectStore('videos', { keyPath: 'id' });
+        v.createIndex('exerciseId', 'exerciseId');
+      }
     };
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error);
@@ -77,5 +81,22 @@ export async function importar(dados, modo) {
 }
 
 export function apagarTudo() {
-  return tx(STORES, 'readwrite', (t) => { for (const s of STORES) t.objectStore(s).clear(); });
+  return tx([...STORES, 'videos'], 'readwrite', (t) => { for (const s of [...STORES, 'videos']) t.objectStore(s).clear(); });
+}
+
+// Vídeos ficam fora do backup JSON (são grandes); cada um pode ser baixado ou compartilhado.
+export async function videosSemBlob() {
+  const db = await abrir();
+  return new Promise((res, rej) => {
+    const out = [];
+    const req = db.transaction('videos').objectStore('videos').openCursor();
+    req.onsuccess = () => {
+      const c = req.result;
+      if (!c) return res(out);
+      const { blob, ...resto } = c.value;
+      out.push(resto);
+      c.continue();
+    };
+    req.onerror = () => rej(req.error);
+  });
 }

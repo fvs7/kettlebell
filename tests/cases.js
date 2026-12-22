@@ -90,6 +90,57 @@ export const CASOS = {
       ok(Math.abs(s.hand[0] - 176) < 1.5, 'mão longe da parede: ' + s.hand);
     }
   },
+  'progressão: sobe reps, depois descida lenta, pausa e próxima versão'() {
+    const ex = EXERCICIOS.agachamento;
+    const ses = [{ id: 's1', inicio: 1, fim: 2 }];
+    const mk = (reps, extra = {}) => [1, 2, 3].map((n) => ({ sessionId: 's1', exerciseId: 'agachamento', serie: n, reps, esforco: 7, dor: 0, nivel: 0, etapa: 'reps', ...extra }));
+    igual(R.sugerirProgressao(ex, 'agachamento', [], [], {}).tipo, 'sem-dados');
+    igual(R.sugerirProgressao(ex, 'agachamento', ses, mk(9), {}).tipo, 'subir');
+    const a = R.sugerirProgressao(ex, 'agachamento', ses, mk(10), {});
+    igual(a.tipo, 'etapa'); igual(a.novo, { etapa: 'lento' });
+    igual(R.sugerirProgressao(ex, 'agachamento', ses, mk(10, { etapa: 'lento' }), { etapa: 'lento' }).novo, { etapa: 'pausa' });
+    igual(R.sugerirProgressao(ex, 'agachamento', ses, mk(10, { etapa: 'pausa' }), { etapa: 'pausa' }).novo, { nivel: 1, etapa: 'reps' });
+    igual(R.sugerirProgressao(ex, 'agachamento', ses, mk(10, { nivel: 2, etapa: 'pausa' }), { nivel: 2, etapa: 'pausa' }).tipo, 'topo');
+    igual(R.sugerirProgressao(ex, 'agachamento', ses, mk(10, { esforco: 9 }), {}).tipo, 'manter');
+    igual(R.sugerirProgressao(ex, 'agachamento', ses, mk(10, { dor: 2 }), {}).tipo, 'travado');
+  },
+  'progressão por tempo pula as etapas e usa o alvo do nível'() {
+    const ex = EXERCICIOS.caminhada;
+    const ses = [{ id: 's1', inicio: 1, fim: 2 }];
+    const series = [1, 2, 3].flatMap((n) => ['esquerdo', 'direito'].map((l) => ({ sessionId: 's1', exerciseId: 'caminhada', serie: n, lado: l, segundos: 30, esforco: 6, dor: 0, nivel: 0 })));
+    const s = R.sugerirProgressao(ex, 'caminhada', ses, series, {});
+    igual(s.tipo, 'nivel'); igual(R.alvoDe(ex, 1), [30, 40]); igual(R.textoAlvo(ex, 1), '30–40 s por lado');
+  },
+  'painel: sequência de semanas na meta'() {
+    const seg = new Date(2026, 11, 21, 10).getTime(); // segunda
+    const sem = (k, n) => Array.from({ length: n }, (_, i) => ({ id: `w${k}-${i}`, inicio: seg - k * 7 * dia + i * dia, fim: 1 }));
+    const s = [...sem(1, 3), ...sem(2, 3), ...sem(3, 2), ...sem(4, 3)];
+    igual(R.sequenciaSemanas(s, 3, seg + dia), 2);
+    igual(R.sequenciaSemanas([...s, ...sem(0, 3)], 3, seg + 3 * dia), 3);
+  },
+  'painel: volume semanal e evolução'() {
+    const seg = new Date(2026, 11, 21, 10).getTime();
+    const ses = [{ id: 'a', inicio: seg - 7 * dia, fim: 1 }, { id: 'b', inicio: seg + dia, fim: 1 }, { id: 'c', inicio: seg + 2 * dia, fim: null }];
+    const series = [
+      { sessionId: 'a', exerciseId: 'remada', serie: 1, lado: 'esquerdo', reps: 8, cargaKg: 16, dor: 0 },
+      { sessionId: 'a', exerciseId: 'remada', serie: 1, lado: 'direito', reps: 7, cargaKg: 16, dor: 0 },
+      { sessionId: 'b', exerciseId: 'remada', serie: 1, lado: 'esquerdo', reps: 9, cargaKg: 16, dor: 1 },
+      { sessionId: 'b', exerciseId: 'remada', serie: 1, lado: 'direito', reps: 9, cargaKg: 16, dor: 0 },
+      { sessionId: 'c', exerciseId: 'remada', serie: 1, lado: 'direito', reps: 99, cargaKg: 16, dor: 0 },
+    ];
+    const v = R.volumeSemanal(ses, series, 8, seg + 3 * dia);
+    igual(v.length, 8); igual(v.at(-1).series, 1); igual(v.at(-1).reps, 18); igual(v.at(-2).kg, 15 * 16); igual(v.at(-1).treinos, 1);
+    const e = R.evolucao('remada', EXERCICIOS.remada, ses, series);
+    igual(e.map((x) => [x.valor, x.dor]), [[7, false], [9, true]]);
+  },
+  'lembretes: arquivo .ics semanal com aviso'() {
+    const ics = R.gerarICS({ dias: [1, 3, 5], hora: '18:30', agora: new Date(2026, 11, 22, 12) });
+    ok(ics.includes('RRULE:FREQ=WEEKLY;BYDAY=MO,WE,FR'));
+    ok(ics.includes('DTSTART:20261223T183000'));
+    ok(ics.includes('TRIGGER:-PT15M'));
+    ok(ics.split('\r\n').length > 15);
+    let erro = false; try { R.gerarICS({ dias: [], hora: '07:00' }); } catch { erro = true; } ok(erro);
+  },
   async 'boneco 3D: monta todos os exercícios, músculos válidos e sem NaN'() {
     const { construir, MUSCULOS } = await import('../js/mannequin3d.js');
     const { NOMES_MUSCULOS } = await import('../js/data/exercises.js');

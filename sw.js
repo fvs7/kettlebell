@@ -1,9 +1,9 @@
 // Service worker: cache-first dos arquivos do app. Troque VERSAO a cada publicação.
-const VERSAO = 'kb-v1.1.0';
+const VERSAO = 'kb-v2.0.0';
 const ARQUIVOS = [
   './', './index.html', './manifest.webmanifest', './css/app.css',
   './js/app.js', './js/db.js', './js/rules.js', './js/device.js', './js/anim.js', './js/config.js',
-  './js/mannequin3d.js', './vendor/three.module.min.js',
+  './js/mannequin3d.js', './js/video.js', './vendor/three.module.min.js',
   './js/data/exercises.js', './js/data/plan.js', './js/data/anims.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png',
 ];
