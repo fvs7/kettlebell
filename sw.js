@@ -1,5 +1,5 @@
 // Service worker: cache-first dos arquivos do app. Troque VERSAO a cada publicação.
-const VERSAO = 'kb-v2.0.0';
+const VERSAO = 'kb-v2.1.0';
 const ARQUIVOS = [
   './', './index.html', './manifest.webmanifest', './css/app.css',
   './js/app.js', './js/db.js', './js/rules.js', './js/device.js', './js/anim.js', './js/config.js',

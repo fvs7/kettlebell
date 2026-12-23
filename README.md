@@ -36,6 +36,12 @@ App pessoal para treino com kettlebell em casa: treino guiado, fichas com anima�
 - **Progressão sugerida**: sobe repetições até o topo da faixa; depois descida em 3 s; depois pausa de 2 s; depois a próxima versão do exercício. Não avança com esforço 9+ e trava com dor nas 2 últimas sessões. Você aplica com um toque.
 - **Lembretes**: gera um arquivo `.ics` semanal (dias e horário escolhidos, aviso 15 min antes) para importar no Google Agenda. Uma PWA sem servidor não consegue agendar notificações próprias com confiabilidade.
 
+## Versão 2.1
+
+- Escolha o Treino A ou B na tela inicial (o app ainda marca o sugerido pela alternância).
+- **Ver os exercícios**: navega exercício a exercício do treino escolhido, com o boneco 3D e o passo a passo, sem registrar nada.
+- No treino: **Voltar** e **Pular** entre os passos sem registrar. Registrar de novo a mesma série substitui o registro anterior.
+
 Os vídeos **não** entram no backup JSON (são grandes): baixe ou compartilhe os que quiser guardar.
 
 Fase 3 (experimental, depois do uso da Fase 2): detecção de postura no aparelho (MediaPipe) para contar repetições e apontar possíveis desvios, sempre como estimativa.

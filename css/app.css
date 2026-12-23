@@ -160,3 +160,14 @@ svg.anim .kb-handle { fill: none; stroke: var(--pri); stroke-width: 3.5; }
 .graf .troca { stroke: var(--txt2); stroke-dasharray: 4 4; }
 #evo-ex { width: 100%; margin-bottom: 10px; }
 .nav a { font-size: .9rem; }
+
+/* escolher e visualizar treinos */
+.abas { display: flex; gap: 6px; margin: 0 0 10px; overflow-x: auto; }
+.abas > * { flex: 1; white-space: nowrap; font: inherit; font-weight: 600; text-align: center; text-decoration: none; padding: 10px 12px; border-radius: 10px;
+  border: 1px solid var(--borda); background: var(--card2); color: var(--txt); min-height: 44px; }
+.abas > .on { background: var(--pri); color: var(--pri-txt); border-color: var(--pri); }
+.abas small { display: block; font-weight: 500; font-size: .72rem; opacity: .85; }
+.lista-ex li a { display: flex; flex-direction: column; color: var(--txt); text-decoration: none; }
+.lista-ex li a span { color: var(--txt2); font-size: .9rem; }
+.passos-nav { margin: -4px 0 10px; }
+.passos-nav .btn { flex: 1; }

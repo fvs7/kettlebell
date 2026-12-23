@@ -1,6 +1,6 @@
 // Regras do app (não são critério clínico). Ajuste aqui se quiser.
 export const CONFIG = {
-  VERSAO: '2.0.0',
+  VERSAO: '2.1.0',
   DOR_ADAPTAR_MAX: 3,      // dor 1..3 → sugerir versão mais fácil
   DOR_PULAR: 4,            // dor >= 4 (ou dor aumentando) → pular o exercício no resto do treino
   SESSOES_SEM_DOR: 2,      // progressão travada até N sessões seguidas sem dor naquele exercício

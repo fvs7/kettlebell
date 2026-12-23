@@ -19,6 +19,8 @@ let aquecTimer = null;
 let cam = null;          // { stream, rec }
 let urls = [];           // object URLs da tela atual
 let painel = { ano: null, mes: null, ex: 'agachamento' };
+let escolhido = null;    // treino escolhido na tela inicial (null = o sugerido)
+const exsDoTreino = (tid) => TREINOS[tid].blocos.flatMap((b) => b.alternados || [b.exercicio]);
 
 const AVISO_SEGURANCA = 'Pare e procure atendimento se sentir dor no peito, tontura ou falta de ar fora do normal.';
 
@@ -131,8 +133,9 @@ const TELAS = {
     const [sessoes, series, estados, ultBackup] = await Promise.all([db.all('sessions'), db.all('sets'), estadosEx(), db.getMeta('ultimoBackupEm')]);
     await carregarAtiva();
     const prox = R.proximoTreino(sessoes);
-    const t = TREINOS[prox];
-    const exs = t.blocos.flatMap((b) => b.alternados || [b.exercicio]);
+    const tid = escolhido && TREINOS[escolhido] ? escolhido : prox;
+    const t = TREINOS[tid];
+    const exs = exsDoTreino(tid);
     const sugest = exs.map((id) => ({ id, s: R.sugerirProgressao(EXERCICIOS[id], id, sessoes, series, estados[id] || {}) })).filter((x) => x.s.tipo !== 'sem-dados');
     const feitas = sessoes.filter((s) => s.fim).sort((a, b) => b.inicio - a.inicio);
     const ult = feitas[0];
@@ -148,10 +151,11 @@ const TELAS = {
       ${ativa ? `<section class="card destaque"><h2>Treino em andamento</h2><p>${TREINOS[ativa.treino].nome}, passo ${ativa.idx + 1} de ${ativa.passos.length}.</p>
         <div class="linha"><a class="btn prim" href="#/treino">Continuar</a><button class="btn" data-act="descartar">Encerrar</button></div></section>` : ''}
       <section class="card">
-        <h2>Próximo: ${t.nome}</h2>
-        <ul class="lista-ex">${exs.map((id) => `<li><strong>${esc(EXERCICIOS[id].nome)}</strong><span>${esc(EXERCICIOS[id].niveis[nivelDe(estados, id)])}${etapaTxt(estados, id)} · 3 × ${R.textoAlvo(EXERCICIOS[id], nivelDe(estados, id))}</span></li>`).join('')}</ul>
+        <div class="abas" role="tablist">${Object.keys(TREINOS).map((k) => `<button type="button" role="tab" class="${k === tid ? 'on' : ''}" aria-selected="${k === tid}" data-act="escolher" data-t="${k}">${TREINOS[k].nome}${k === prox ? ' <small>sugerido</small>' : ''}</button>`).join('')}</div>
+        <ul class="lista-ex">${exs.map((id, i) => `<li><a href="#/ver/${tid}/${i}"><strong>${esc(EXERCICIOS[id].nome)}</strong><span>${esc(EXERCICIOS[id].niveis[nivelDe(estados, id)])}${etapaTxt(estados, id)} · 3 × ${R.textoAlvo(EXERCICIOS[id], nivelDe(estados, id))}</span></a></li>`).join('')}</ul>
+        <a class="btn grande" href="#/ver/${tid}/0">Ver os exercícios do ${t.nome}</a>
         <p class="nota">Aquecimento de 5 min obrigatório antes do primeiro exercício.</p>
-        <button class="btn prim grande" data-act="aquecer" ${semAviso || ativa ? 'disabled' : ''}>Começar pelo aquecimento</button>
+        <button class="btn prim grande" data-act="aquecer" data-treino="${tid}" ${semAviso || ativa ? 'disabled' : ''}>Começar o ${t.nome} pelo aquecimento</button>
       </section>
       ${sugest.length ? `<section class="card"><h2>Progressão</h2><ul class="prog">${sugest.map(({ id, s }) => `<li><strong>${esc(EXERCICIOS[id].nome)}</strong><span>${esc(s.msg)}</span>
         ${s.novo ? `<button class="btn peq" data-act="aplicarProg" data-ex="${id}" data-novo='${esc(JSON.stringify(s.novo))}'>Aplicar</button>` : ''}</li>`).join('')}</ul></section>` : ''}
@@ -183,9 +187,9 @@ const TELAS = {
       ${novo ? '' : nav('')}`;
   },
 
-  async '/aquecimento'() {
+  async '/aquecimento'(tArg) {
     if (await carregarAtiva()) { ir('/treino'); return ''; }
-    const prox = R.proximoTreino(await db.all('sessions'));
+    const prox = TREINOS[tArg] ? tArg : R.proximoTreino(await db.all('sessions'));
     return `
       <header class="topo"><a href="#/" class="voltar">‹</a><h1>Aquecimento</h1><span class="sub" id="aq-tempo">0:00</span></header>
       <p class="nota">Marque cada item ao terminar. O ${TREINOS[prox].nome} só libera com tudo marcado.</p>
@@ -203,7 +207,9 @@ const TELAS = {
     const estados = await estadosEx();
     const nivel = nivelDe(estados, passo.exId);
     const topo = `<header class="topo treino"><span>${TREINOS[ativa.treino].nome} · ${ativa.idx + 1}/${ativa.passos.length}</span>
-      <button class="btn perigo peq" data-act="parar">Parar treino</button></header>`;
+      <button class="btn perigo peq" data-act="parar">Parar treino</button></header>
+      <div class="linha passos-nav"><button class="btn peq" data-act="passoAnterior" ${ativa.idx === 0 ? 'disabled' : ''}>‹ Voltar</button>
+      <button class="btn peq" data-act="pularPasso">${ativa.idx + 1 < ativa.passos.length ? 'Pular ›' : 'Pular e encerrar'}</button></div>`;
 
     if (ativa.fase === 'descanso') {
       const prox = EXERCICIOS[passo.exId];
@@ -244,6 +250,33 @@ const TELAS = {
         ${ex.tipo === 'tempo' ? '<button class="btn prim" data-act="irTempo">Ir para o cronômetro</button>'
           : `<a class="btn" href="#/gravar/${passo.exId}">Filmar a série</a><button class="btn prim" data-act="registrar">Terminei a série</button>`}</div>
       </section>${faixaSeguranca()}`;
+  },
+
+  async '/ver'(arg) {
+    const [tid, iStr] = String(arg || '').split('/');
+    if (!TREINOS[tid]) { ir('/'); return ''; }
+    const exs = exsDoTreino(tid);
+    const i = Math.max(0, Math.min(exs.length - 1, Number(iStr) || 0));
+    const id = exs[i];
+    const ex = EXERCICIOS[id];
+    const estados = await estadosEx();
+    const nivel = nivelDe(estados, id);
+    const ant = i > 0 ? `#/ver/${tid}/${i - 1}` : null;
+    const prox = i < exs.length - 1 ? `#/ver/${tid}/${i + 1}` : null;
+    return `
+      <header class="topo"><a href="#/" class="voltar" aria-label="Voltar">‹</a><h1>${TREINOS[tid].nome}</h1><span class="sub">${i + 1} de ${exs.length}</span></header>
+      <div class="abas">${exs.map((e, k) => `<a class="${k === i ? 'on' : ''}" href="#/ver/${tid}/${k}">${k + 1}. ${esc(EXERCICIOS[e].nome.split(' ')[0])}</a>`).join('')}</div>
+      <section class="card centro">
+        <h2>${esc(ex.nome)}</h2>
+        <p class="nivel">${esc(ex.niveis[nivel])}${etapaTxt(estados, id)}</p>
+        ${vista3d(id)}
+        <p class="alvo">3 × ${R.textoAlvo(ex, nivel)}</p>
+        <p class="nota">Só visualização: nada é registrado nesta tela.</p>
+      </section>
+      <section class="card"><h2>Passo a passo</h2><ol>${ex.passos.map((p) => `<li>${esc(p)}</li>`).join('')}</ol>
+        <a class="btn" href="#/ficha/${id}">Ficha completa</a></section>
+      <div class="linha">${ant ? `<a class="btn" href="${ant}">‹ Anterior</a>` : '<span></span>'}${prox ? `<a class="btn prim" href="${prox}">Próximo ›</a>` : `<a class="btn prim" href="#/">Voltar ao início</a>`}</div>
+      ${faixaSeguranca()}${nav('')}`;
   },
 
   async '/fim'() {
@@ -565,7 +598,8 @@ const ACOES = {
     await db.put('profile', p);
     render();
   },
-  aquecer() { ir('/aquecimento'); },
+  aquecer(el) { ir('/aquecimento/' + (el.dataset.treino || '')); },
+  escolher(el) { escolhido = el.dataset.t; render(); },
   async aplicarProg(el) {
     const id = el.dataset.ex;
     const est = (await db.get('exerciseState', id)) || { exerciseId: id };
@@ -619,6 +653,23 @@ const ACOES = {
     ativa = { sessionId: sessao.id, treino: sessao.treino, inicio: sessao.inicio, passos: R.montarPassos(sessao.treino), idx: 0, fase: 'exercicio', dorMax: {}, msg: null };
     await salvarAtiva();
     ir('/treino');
+  },
+  async passoAnterior() {
+    if (!ativa || ativa.idx === 0) return;
+    pararCronometros();
+    ativa.idx--;
+    Object.assign(ativa, { fase: 'exercicio', msg: null, restFim: null, tempoFim: null });
+    await salvarAtiva();
+    render();
+  },
+  async pularPasso() {
+    if (!ativa) return;
+    pararCronometros();
+    if (ativa.idx + 1 >= ativa.passos.length) { await encerrar(null); ir('/fim'); return; }
+    ativa.idx++;
+    Object.assign(ativa, { fase: 'exercicio', msg: null, restFim: null, tempoFim: null });
+    await salvarAtiva();
+    render();
   },
   async registrar() { ativa.fase = 'registro'; await salvarAtiva(); render(); },
   async irTempo() { ativa.fase = 'tempo'; ativa.ladoIdx = 0; ativa.tempoFeito = {}; ativa.tempoFim = null; await salvarAtiva(); render(); },
@@ -695,6 +746,8 @@ async function salvarSerie(form) {
     esforco: Number(f.get('esforco')) || 0, dor, localDor: dor > 0 ? f.get('localDor') : null,
     obs: String(f.get('obs') || '').trim() || null, ts: ts + i,
   }));
+  const antigos = (await db.porIndice('sets', 'sessionId', ativa.sessionId)).filter((x) => x.exerciseId === passo.exId && x.serie === passo.serie);
+  for (const a of antigos) await db.del('sets', a.id);
   await db.putMuitos('sets', registros);
   if (ativa.videoId) {
     const v = await db.get('videos', ativa.videoId);
