@@ -11,7 +11,7 @@ const DEFAULT = {
   uarm: 0, farm: 0, hand: null, bend: 1,
   leg2: false, thigh2: 0, shin2: 0,
   arm2: false, uarm2: 0, farm2: 0, hand2: null, bend2: 1,
-  kb: null, stick: false, arms: true, maos: null,
+  kb: null, stick: false, arms: true, maos: null, root: 'ankle', hx: 100, hy: 172,
 };
 
 const rad = (d) => (d * Math.PI) / 180;
@@ -34,9 +34,16 @@ function ik(s, t, a, b, bend) {
 
 export function solve(pose) {
   const P = { ...DEFAULT, ...pose };
-  const ankle = [P.ax, P.ay];
-  const knee = sub(ankle, down(L.shin, P.shin));
-  const hip = sub(knee, down(L.thigh, P.thigh));
+  let ankle, knee, hip;
+  if (P.root === 'hip') {
+    hip = [P.hx, P.hy];
+    knee = add(hip, down(L.thigh, P.thigh));
+    ankle = add(knee, down(L.shin, P.shin));
+  } else {
+    ankle = [P.ax, P.ay];
+    knee = sub(ankle, down(L.shin, P.shin));
+    hip = sub(knee, down(L.thigh, P.thigh));
+  }
   const shoulder = add(hip, up(L.torso, P.torso));
   const headC = add(shoulder, up(L.neck + L.head, P.torso + P.headTilt));
   // ponto de controle da coluna (curvatura: + arredonda para trás/cima)
@@ -69,6 +76,7 @@ export function solve(pose) {
   let kb = null;
   if (P.kb === 'hand') kb = add(a1.hand, [0, 12]);
   else if (P.kb === 'chest') kb = add(a1.hand, [4, 3]);
+  else if (P.kb === 'acima') kb = add(a1.hand, [0, -9]);
 
   return { ankle, knee, hip, shoulder, headC, spineCtrl, elbow: a1.elbow, hand: a1.hand,
     arm2: a2, knee2, ankle2, kb, stick, arms: P.arms };
@@ -184,6 +192,6 @@ export function solve3D(pose) {
   J.torsoAng = P.torso;
   J.headAng = P.torso + P.headTilt;
   J.braco = P.arms;
-  if (s.kb) J.kb = v(s.kb, P.kb === 'chest' || centro ? 0 : oz);
+  if (s.kb) J.kb = v(s.kb, P.kb === 'chest' || P.kb === 'acima' || centro ? 0 : oz);
   return J;
 }

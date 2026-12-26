@@ -46,6 +46,15 @@ Os vídeos **não** entram no backup JSON (são grandes): baixe ou compartilhe o
 
 Fase 3 (experimental, depois do uso da Fase 2): detecção de postura no aparelho (MediaPipe) para contar repetições e apontar possíveis desvios, sempre como estimativa.
 
+## Versão 2.2: programa de 7 dias na TV
+
+- `tv.html`: página à parte, em JavaScript ES5 sem módulos, para abrir no navegador da TV (Samsung/Tizen) ou espelhar o celular. Letras grandes, boneco animado, contador de rounds, cronômetro com bipe e descanso entre rounds de 60, 90 ou 120 s (o PDF não diz o descanso).
+- Controle remoto: setas para escolher e para passar de exercício, OK para iniciar o tempo ou avançar, Voltar para sair.
+- Duas versões lado a lado: a original de um PDF de 7 dias para iniciantes e a adaptada ao plano do app (sem swing, high pull e thruster até o swing ser liberado; dias alternados; até 3 rounds). A tela "O que mudou e por quê" explica cada troca.
+- Cada dia da versão original tem um link "Abrir os vídeos no YouTube" (`watch_videos`, lista temporária com os Shorts do autor do PDF, na ordem do dia).
+- Não lê nem grava os dados do app.
+- Os quadros do boneco vêm de `tools/gerar-tv-figs.mjs`, que gera `tv/figs.js` a partir de `js/data/anims.js` e `js/data/anims-programa.js`. Rode de novo ao mudar uma animação.
+
 ## Instalar no Android
 
 1. Abra `https://fvs7.github.io/kettlebell/` no Chrome.

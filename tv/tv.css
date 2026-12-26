@@ -1,0 +1,57 @@
+/* Modo TV: letras grandes, alto contraste, foco bem visível para o controle remoto. */
+html, body { margin: 0; background: #101317; color: #f2f4f7; font-family: Arial, Helvetica, sans-serif; }
+.tv { padding: 3vh 4vw; box-sizing: border-box; min-height: 100vh; font-size: 2.2vw; }
+.tv h1 { font-size: 3.6vw; margin: 0 0 1vh; }
+.tv h2 { font-size: 2.6vw; margin: 0 0 1vh; color: #f6a04d; }
+.tv-topo p { color: #b9c0cc; margin: 0 0 2vh; max-width: 85vw; }
+.tv-btn, .tv-dia { font: inherit; color: #f2f4f7; background: #252b35; border: 0.3vw solid #3a4250; border-radius: 1vw; padding: 1.4vh 2vw; margin: 0.6vh 0.8vw 0.6vh 0; cursor: pointer; text-decoration: none; display: inline-block; }
+.tv-btn.on { background: #f28c28; color: #1b1206; border-color: #f28c28; font-weight: bold; }
+.tv-btn.prim { background: #f28c28; color: #1b1206; border-color: #f28c28; font-weight: bold; }
+.tv-btn:focus, .tv-dia:focus { outline: none; border-color: #fff; box-shadow: 0 0 0 0.5vw #4fd1c5; transform: scale(1.05); }
+.tv-abas { margin-bottom: 2vh; }
+.tv-dias { display: flex; flex-wrap: wrap; }
+.tv-dia { width: 21vw; height: 18vh; margin: 0 1vw 2vh 0; text-align: left; vertical-align: top; }
+.tv-dia b { display: block; font-size: 3.2vw; }
+.tv-dia span { color: #b9c0cc; }
+.tv-dia.calmo { background: #1a1f27; }
+.tv-dica { color: #8b93a1; font-size: 1.6vw; margin-top: 2vh; }
+.tv-cols { display: flex; }
+.tv-cols > div { flex: 1; padding-right: 3vw; }
+.tv-cols ol { margin: 0; padding-left: 3vw; }
+.tv-cols li { margin: 0.6vh 0; }
+.tv-cols b { color: #f6a04d; }
+.tv-aviso { color: #ffb4a8; font-weight: bold; }
+.tv-alerta { background: #e5484d; color: #fff; border-radius: 50%; padding: 0 0.8vw; font-weight: bold; }
+.tv-linha { margin-top: 2vh; }
+.tv-grande { font-size: 3vw; }
+.tv-passo { display: flex; align-items: center; min-height: 92vh; }
+.tv-fig { flex: 0 0 40vw; background: #f2f3f5; border-radius: 2vw; }
+.tv-fig svg { display: block; width: 100%; height: auto; }
+.tv-info { flex: 1; padding-left: 4vw; }
+.tv-info h1 { font-size: 4.6vw; line-height: 1.1; }
+.tv-rot { color: #b9c0cc; font-size: 2vw; margin: 0 0 1vh; }
+.tv-alvo { font-size: 8vw; font-weight: bold; color: #f6a04d; margin: 1vh 0; line-height: 1; }
+.tv-alvo small { font-size: 2.4vw; color: #b9c0cc; font-weight: normal; }
+.tv-relogio { font-size: 7vw; font-weight: bold; margin: 0; }
+.tv-prox { color: #b9c0cc; }
+.tv-tab { border-collapse: collapse; width: 100%; font-size: 1.8vw; }
+.tv-tab th, .tv-tab td { text-align: left; padding: 1vh 1vw; border-bottom: 0.15vw solid #3a4250; vertical-align: top; }
+.tv-tab th { color: #f6a04d; }
+/* boneco (mesmas classes do app), em fundo claro */
+.anim .ground { stroke: #b8bec8; stroke-width: 2; }
+.anim .prop { fill: #cfd4db; stroke: #aab1bc; stroke-width: 1.5; }
+.anim .limb { stroke: #2d333d; stroke-width: 6; stroke-linecap: round; fill: none; }
+.anim .limb.back { stroke: #8e96a3; }
+.anim .head { fill: #f2f3f5; stroke: #2d333d; stroke-width: 5; }
+.anim .stick { stroke: #a5783a; stroke-width: 3.5; stroke-linecap: round; }
+.anim .kb-body { fill: #d6402a; }
+.anim .kb-handle { fill: none; stroke: #d6402a; stroke-width: 3.5; }
+/* celular em pé (espelhando na vertical) */
+@media (max-aspect-ratio: 1/1) {
+  .tv { font-size: 4.4vw; }
+  .tv h1 { font-size: 7vw; } .tv h2 { font-size: 5.4vw; }
+  .tv-dia { width: 43vw; height: auto; } .tv-dia b { font-size: 6vw; }
+  .tv-passo, .tv-cols { flex-direction: column; } .tv-fig { flex: none; width: 80vw; }
+  .tv-info { padding: 3vh 0 0; } .tv-info h1 { font-size: 8vw; } .tv-alvo { font-size: 16vw; } .tv-relogio { font-size: 14vw; }
+  .tv-dica, .tv-rot { font-size: 3.6vw; } .tv-tab { font-size: 3.6vw; }
+}

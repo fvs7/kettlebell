@@ -157,6 +157,7 @@ const TELAS = {
         <p class="nota">Aquecimento de 5 min obrigatório antes do primeiro exercício.</p>
         <button class="btn prim grande" data-act="aquecer" data-treino="${tid}" ${semAviso || ativa ? 'disabled' : ''}>Começar o ${t.nome} pelo aquecimento</button>
       </section>
+      <section class="card"><h2>Programa de 7 dias na TV</h2><p class="nota">Sequência do PDF e versão adaptada ao seu plano, com letras grandes e controle remoto. Abra no navegador da TV ou espelhe a tela do celular.</p><a class="btn" href="./tv.html">Abrir o modo TV</a></section>
       ${sugest.length ? `<section class="card"><h2>Progressão</h2><ul class="prog">${sugest.map(({ id, s }) => `<li><strong>${esc(EXERCICIOS[id].nome)}</strong><span>${esc(s.msg)}</span>
         ${s.novo ? `<button class="btn peq" data-act="aplicarProg" data-ex="${id}" data-novo='${esc(JSON.stringify(s.novo))}'>Aplicar</button>` : ''}</li>`).join('')}</ul></section>` : ''}
       ${avisos.length ? `<section class="card alerta-leve"><h2>Atenção</h2><ul>${avisos.map((a) => `<li>${esc(a)}</li>`).join('')}</ul></section>` : ''}
